@@ -14,6 +14,7 @@ Open http://localhost:8765. No build step or package install is required.
 
 - `index.html` and `home-assets/`: the homepage, GSAP motion, Three.js sculpture, and local drawing playground.
 - `elwifi/`: the published ELWifi product site, downloads, and signed update feed. The separate `duuberian/ELWifi` application repository publishes only this folder using its dedicated deploy key.
+- `chess/`: Hover Chess Keys' visual shortcut settings, standalone practice board, and extension download. Settings are stored in the user's local extension, not on the website. The extension's restricted content-script bridge supports this exact HTTPS path.
 - `CNAME`: the custom domain `duuberian.com`.
 - `.nojekyll`: serve the static files directly.
 - Root `assets/`, `downloads/`, `script.js`, and `styles.css` preserve legacy ELWifi asset/download URLs.

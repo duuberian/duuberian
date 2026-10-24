@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hover Chess Keys — duuberian</title>
+  <meta name="description" content="Your pieces. Your keys. A visual shortcut guide and settings studio for Hover Chess Keys.">
+  <meta name="theme-color" content="#f6f5f0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='56'%3E♘%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geometry.js"></script><script defer src="settings-model.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="wordmark" href="https://duuberian.com/">duuberian<span>✳</span></a><a class="back" href="https://duuberian.com/">Back to the good stuff ↗</a></header>
+  <main>
+    <div class="intro"><div><p class="eyebrow">A SMALL TOOL FOR YOUR NEXT MOVE</p><h1>Your pieces.<br>Your <em>keys.</em></h1><p class="subtitle">Hover a square. Press a key. Make your move.<br>A little less clicking, a little more flow.</p></div>
+      <div class="connection" id="connection" data-state="waiting"><span class="dot"></span><div><strong id="connection-title">Looking for your extension…</strong><p id="connection-detail">Your settings stay in this browser.</p><button class="text-button" id="reconnect" hidden>Try connecting again ↗</button></div></div>
+    </div>
+    <div class="studio">
+      <section class="bindings" aria-labelledby="bindings-title">
+        <div class="section-heading"><div><p class="eyebrow">01 / THE CONTROL ROOM</p><h2 id="bindings-title">Meet your shortcuts.</h2></div><button class="text-button" id="reset">Reset defaults ↶</button></div>
+        <p class="section-hint">Click any key to change it. Then press your new shortcut.</p>
+        <div class="filter" role="group" aria-label="Filter shortcuts"><button class="active" data-filter="all" aria-pressed="true">All pieces</button><button data-filter="pawn" aria-pressed="false">Pawns</button><button data-filter="knight" aria-pressed="false">Knights</button><button data-filter="rook" aria-pressed="false">Rooks</button></div>
+        <div id="bindings"></div>
+        <div class="side-setting"><div><strong>Which side are you moving?</strong><p>Set this explicitly if you flip the board.</p></div><select id="color" aria-label="Piece colour"><option value="auto">Bottom side · auto</option><option value="white">White pieces</option><option value="black">Black pieces</option></select></div>
+        <div class="save-row"><span id="save-note" role="status">No changes yet.</span><button class="primary" id="save" disabled>Save to extension <span>↗</span></button></div>
+      </section>
+      <aside class="practice" aria-labelledby="practice-title"><div class="practice-heading"><p class="eyebrow">02 / A LITTLE WARM-UP</p><span class="practice-tag">LOCAL DEMO</span></div><h2 id="practice-title">Get a feel for it.</h2><p id="practice-copy">Hover the highlighted square and press <kbd id="practice-key">W</kbd> to move the pawn.</p><div class="board-wrap"><div class="ranks" aria-hidden="true">8<br>7<br>6<br>5<br>4<br>3<br>2<br>1</div><div id="practice-board" role="group" aria-label="Practice chessboard"></div><div class="files" aria-hidden="true">a b c d e f g h</div></div><p class="practice-result" id="practice-result" role="status">Just a practice board. No game, no opponent.</p><button class="practice-reset" id="practice-reset">Try it again ↶</button><div class="how-to"><span>↖</span><p><strong>The mouse picks the square.</strong><br>The key picks the piece.</p></div></aside>
+    </div>
+    <section class="setup" id="setup"><div><p class="eyebrow">FIRST TIME HERE?</p><h2>One small setup.<br>Then it’s your move.</h2><a class="primary download" id="download" href="hover-chess-keys.zip" download>Download extension <span>↓</span></a></div><ol><li><span>01</span><div><strong>Load the extension.</strong><p>Extract the ZIP. Open <code>chrome://extensions</code>, turn on Developer mode, choose “Load unpacked” and select the <code>extension</code> folder.</p></div></li><li><span>02</span><div><strong>Reload, then make it yours.</strong><p>Reload this page after installing or updating. Pick your keys above and click “Save to extension”. Version 0.2.0 or newer connects here.</p></div></li><li><span>03</span><div><strong>Know how the controls work.</strong><p>The toolbar popup enables controls per tab. Use “Click two squares” or “Either” in board settings. If two sources match, choose the number shown. Escape cancels.</p></div></li></ol></section>
+    <p class="fair-play">An input experiment, not an official Lichess feature. <a href="https://lichess.org/page/fair-play" target="_blank" rel="noopener">Lichess prohibits move-input extensions</a>, including in casual and AI games. The practice board above runs entirely here.</p>
+  </main>
+  <footer><a class="wordmark" href="https://duuberian.com/">duuberian<span>✳</span></a><p>Small tools. A healthy amount of play.</p><span>HOVER CHESS KEYS / 2026</span></footer>
+  <dialog id="key-dialog" aria-labelledby="key-title"><p class="eyebrow">MAKE IT YOURS</p><h2 id="key-title">Choose a key</h2><p>Press a letter, number, Space or Shift.</p><div id="key-preview" class="key-preview">?</div><p id="key-error" role="status">Escape cancels. Backspace clears this shortcut.</p><button class="text-button" id="key-cancel">Cancel</button></dialog>
+  <noscript><p class="noscript">Enable JavaScript to edit settings. Default keys: W pawn; Q/E captures; A/D knights; Space bishop; 1/3 rooks; S queen; Shift king.</p></noscript>
+</body></html>
