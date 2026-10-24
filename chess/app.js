@@ -123,7 +123,7 @@
   window.addEventListener('blur', () => { hovered = null; });
   $('#reconnect').addEventListener('click', connect);
   $('#practice-reset').addEventListener('click', renderPractice);
-  $('#reset').addEventListener('click', () => { settings.keys = { ...M.defaults }; changed(); renderBindings(); renderPractice(); });
+  $('#reset').addEventListener('click', () => { settings.keys = { ...M.defaults }; changed(); note(connected ? 'Original piece keys restored. Click Save to extension.' : 'Original piece keys previewed. Connect the extension to save.'); renderBindings(); renderPractice(); });
   $('#color').addEventListener('change', event => { settings.color = event.target.value; changed(); });
   $('.filter').addEventListener('click', event => {
     const button = event.target.closest('[data-filter]'); if (!button) return;

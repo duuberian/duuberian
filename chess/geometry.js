@@ -3,8 +3,8 @@ globalThis.HoverGeometry = (() => {
   const roles = ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
   const defaults = {
     pawn: 'w', pawnLeft: 'q', pawnRight: 'e',
-    knightLeft: 'a', knightRight: 'd', knight: 'n',
-    bishop: ' ', rookLeft: '1', rookRight: '3', rook: 'r',
+    knightLeft: 'a', knightRight: 'd', knight: '',
+    bishop: ' ', rookLeft: '1', rookRight: '3', rook: '',
     queen: 's', king: 'Shift'
   };
   function squareAt(x, y, rect, black) {

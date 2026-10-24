@@ -6,11 +6,11 @@ globalThis.HoverSettings = (() => {
     pawnRight: ['♙', 'Capture right', 'A diagonal capture to your screen’s right.', 'pawn'],
     knightLeft: ['♘', 'Left knight', 'The knight on the left of your screen.', 'knight'],
     knightRight: ['♘', 'Right knight', 'The knight on the right of your screen.', 'knight'],
-    knight: ['♘', 'Any knight', 'Choose a source if both knights can reach it.', 'knight'],
+    knight: ['♘', 'Any knight · optional', 'Extra shortcut. Unassigned in the original layout.', 'knight'],
     bishop: ['♗', 'Bishop', 'A diagonal move to your hovered square.', 'bishop'],
     rookLeft: ['♖', 'Left rook', 'The rook on the left of your screen.', 'rook'],
     rookRight: ['♖', 'Right rook', 'The rook on the right of your screen.', 'rook'],
-    rook: ['♖', 'Any rook', 'Choose a source if both rooks can reach it.', 'rook'],
+    rook: ['♖', 'Any rook · optional', 'Extra shortcut. Unassigned in the original layout.', 'rook'],
     queen: ['♕', 'Queen', 'Straight lines and diagonals.', 'queen'],
     king: ['♔', 'King', 'One square, or a permitted castling move.', 'king']
   };
