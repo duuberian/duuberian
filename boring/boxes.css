@@ -1,0 +1,23 @@
+.box {
+  appearance:none;
+  box-sizing:border-box;
+  width:24px;
+  height:24px;
+  margin:0;
+  border:2px solid #198347;
+  border-radius:4px;
+  background:white;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.box:is(:checked,.marked) {background:#198347}
+.box:is(:checked,.marked)::before {
+  content:"";
+  width:6px;
+  height:12px;
+  border:solid white;
+  border-width:0 3px 3px 0;
+  transform:translateY(-2px) rotate(45deg);
+}

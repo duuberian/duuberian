@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkboxes</title>
+<link rel="stylesheet" href="boxes.css">
+<link rel="stylesheet" href="games-nav.css">
+<style>
+body {margin:0;height:100dvh;display:grid;place-items:center}
+</style>
+<body>
+<a class="games-nav" href="index.html">List of Games</a>
+<script>
+const nav = document.querySelector(".games-nav");
+const space = document.createElement('div');
+const boxes = [];
+function fit() {
+  const pitch = matchMedia('(pointer:coarse)').matches ? 42 : 34;
+  const columns = Math.max(1, Math.floor(innerWidth / pitch));
+  const rows = Math.max(1, Math.floor(innerHeight / pitch));
+  const rect = nav.getBoundingClientRect();
+  const w = Math.min(columns, Math.ceil(rect.right * columns / innerWidth));
+  const h = Math.min(rows, Math.ceil(rect.bottom * rows / innerHeight));
+  space.style.gridArea = '1 / 1 / span ' + h + ' / span ' + w;
+  document.body.style.gridTemplateColumns = 'repeat('+columns+', 1fr)';
+  document.body.style.gridTemplateRows = 'repeat('+rows+', 1fr)';
+  const count = columns * rows - w * h;
+  while (boxes.length < count) {
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.className = 'box';
+    box.setAttribute('aria-label', 'Checkbox ' + (boxes.length + 1));
+    boxes.push(box);
+  }
+  document.body.replaceChildren(nav, space, ...boxes.slice(0, count));
+}
+fit();
+window.addEventListener('resize', fit);
+</script>
+</body>
+</html>

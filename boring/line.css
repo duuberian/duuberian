@@ -1,0 +1,6 @@
+.track {display:block;position:relative;container-type:inline-size;width:80%;height:1px}
+.snake,.apple {position:absolute;top:50%;transform:translateY(-50%)}
+.snake {left:37.5%;width:15%;height:5cqw;background:repeating-linear-gradient(90deg,#20201e 0 calc(5cqw - 1px),transparent calc(5cqw - 1px) 5cqw)}
+.snake:after {content:"";position:absolute;right:1cqw;top:1cqw;width:1cqw;height:1cqw;background:white}
+.apple {left:57.5%;width:5%;height:5cqw;background:#888;border-radius:45% 45% 55% 55%}
+.apple:after {content:"";position:absolute;bottom:100%;left:45%;width:53%;height:34%;background:#555;border-radius:100% 0}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button</title>
+<link rel="stylesheet" href="games-nav.css">
+<style>
+body { margin:0; min-height:100dvh; display:grid; place-items:center; background:white }
+button { width:min(80vw,75dvh,360px); aspect-ratio:1; padding:0; border:1px solid #888; border-radius:50%; touch-action:manipulation; user-select:none; cursor:pointer }
+button:disabled { cursor:default; opacity:1 }
+</style>
+<a class="games-nav" href="index.html">List of Games</a>
+<button aria-description="Add one to a random channel until all three reach 255."></button>
+<script>
+const button = document.querySelector('button');
+const rgb = [0, 0, 0];
+function render() {
+  const value = 'rgb(' + rgb.join(', ') + ')';
+  button.setAttribute('aria-label', 'Increase colour: ' + value);
+  button.style.backgroundColor = value;
+  button.disabled = rgb.every(n => n === 255);
+}
+button.onclick = () => {
+  const available = [0,1,2].filter(i => rgb[i] < 255);
+  if (!available.length) return;
+  const channel = available[Math.floor(Math.random() * available.length)];
+  rgb[channel]++;
+  render();
+};
+render();
+</script>
+</html>

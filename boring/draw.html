@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw</title>
+<link rel="stylesheet" href="games-nav.css">
+<style>
+body {margin:0;overflow:hidden;background:white}
+canvas {display:block;width:100vw;height:100dvh;touch-action:none;cursor:crosshair}
+aside {position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:5px;background:white;border:1px solid #ccc;border-radius:10px}
+button {box-sizing:border-box;height:40px;cursor:pointer;border:0;border-radius:6px;background:#eee;color:#222}
+#colour {background:#191919;border:4px solid #eee;box-shadow:inset 0 0 0 1px #0002}
+#picker {position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(290px,88vw);background:white;border:1px solid #ccc;border-radius:12px;padding:8px;box-shadow:0 4px 18px #0001}
+#picker button {display:grid;width:100%;grid-template-columns:18px 1fr 32px 46px;gap:8px;background:white;font:14px monospace;touch-action:manipulation}
+#picker i {width:100%;height:7px;background:linear-gradient(to right,#111,var(--end));border-radius:8px;position:relative}
+#picker i:before {content:"";position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:10px;height:16px;background:white;border:1px solid #333;border-radius:4px}
+#picker small {background:#eee;padding:6px;border-radius:5px}
+button {width:42px;display:grid;place-items:center;padding:0}
+button[aria-pressed=true] {background:#222;color:white}
+#marks {position:fixed;inset:0;pointer-events:none;opacity:.04}
+</style>
+<a class="games-nav" href="index.html">List of Games</a>
+<canvas aria-label="Draw freehand"></canvas>
+<canvas id="marks" aria-hidden="true"></canvas>
+<aside>
+<button id="colour" aria-label="Pen colour" title="Pen colour" aria-expanded="false" aria-controls="picker"></button>
+<div id="picker" hidden></div>
+<button id="rubber" aria-pressed="false" aria-label="Eraser" title="Eraser">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M8 20 3 15Q2 14 3 13L14 2Q15 1 16 2L22 8Q23 9 22 10L12 20H8ZM7 9L15 17M12 20H22"/>
+</svg></button>
+</aside>
+<script>
+const colour=document.querySelector('#colour');
+const picker=document.querySelector('#picker');
+const eraser=document.querySelector('#rubber');
+function setErase(on) {
+  eraser.setAttribute('aria-pressed',String(on));
+  paper.style.cursor=on?'cell':'crosshair';
+}
+eraser.onclick=()=>{closePicker();setErase(eraser.ariaPressed!=='true')};
+let shade;
+const tint=Math.floor(Math.random()*3);
+const shift=14+Math.floor(Math.random()*10);
+const channels=['R','G','B'].map((label,i)=>{
+  const row=document.createElement('button');
+  row.innerHTML=label+'<i></i><span>25</span><small>Start</small>';
+  row.style.setProperty('--end',['red','lime','blue'][i]);
+  row.style.setProperty('--pos','9.8%');
+  picker.append(row);
+  const c={row,phase:25,value:25,speed:[.19,.28,.23][i],drift:1/[10000,8000,12000][i],running:false,stop:null,last:performance.now()};
+  row.onclick=()=>{
+    update(performance.now());
+    toggle(c);
+    animate();
+  };
+  return c;
+});
+function toggle(c){
+  c.running=!c.running;
+  c.stop=c.running?null:c.last;
+  c.row.lastElementChild.textContent=c.running?'Stop':'Start';
+}
+function update(now){
+  for(const c of channels){
+    const end=Math.max(now,c.last);
+    const dt=end-c.last;
+    let distance=c.drift*dt;
+    if(c.running) distance=c.speed*dt;
+    else if(c.stop!==null){
+      // Integrate the easing curve so slow frames never interrupt the creep.
+      const tau=190;
+      distance+=(c.speed-c.drift)*tau*(Math.exp((c.stop-c.last)/tau)-Math.exp((c.stop-end)/tau));
+    }
+    c.last=end;
+    c.phase=(c.phase+distance)%510;
+    const position=255-Math.abs(255-c.phase);
+    c.row.style.setProperty('--pos',position/2.55+'%');
+    if(c.value!==Math.round(position)){
+      c.value=Math.round(position);
+      c.row.querySelector('span').textContent=c.value;
+    }
+  }
+  const rgb=channels.map(c=>c.value);
+  colour.style.backgroundColor='rgb('+rgb.join(',')+')';
+  rgb[tint]=Math.round(rgb[tint]*(1-shift/255))+(tint===1?0:shift);
+  shade='rgb('+rgb.join(',')+')';
+}
+let frameId;
+function animate(){
+  cancelAnimationFrame(frameId);
+  const now=performance.now();
+  update(now);
+  if(channels.some(c=>c.running || (c.stop!==null && now-c.stop<2100)))
+    frameId=requestAnimationFrame(animate);
+}
+animate();
+setInterval(()=>update(performance.now()),250);
+function closePicker(){
+  update(performance.now());
+  channels.filter(c=>c.running).forEach(toggle);
+  picker.hidden=true;
+  colour.setAttribute('aria-expanded','false');
+}
+colour.onclick=()=>{
+  setErase(false);
+  if(!picker.hidden)return closePicker();
+  picker.hidden=false;
+  colour.setAttribute('aria-expanded','true');
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePicker()});
+const stains=document.querySelector('#marks').getContext('2d');
+function smudge(x,y){
+  stains.save();
+  stains.translate(x,y);
+  stains.rotate(Math.random()-.5);
+  stains.scale(18+Math.random()*7,9+Math.random()*7);
+  const fade=stains.createRadialGradient(0,0,0,0,0,1);
+  fade.addColorStop(0,'#fa679c80');
+  fade.addColorStop(1,'#ff8ab000');
+  stains.fillStyle=fade;
+  stains.fillRect(-1,-1,2,2);
+  stains.restore();
+}
+const paper = document.querySelector('canvas');
+const ink = paper.getContext('2d');
+let pen, scale = 1;
+function resize(){
+  pen = null;
+  const previous = scale;
+  scale = devicePixelRatio;
+  for(const ctx of [ink,stains]){
+  const layer=ctx.canvas;
+  const copy = document.createElement('canvas');
+    copy.width = layer.width;
+    copy.height = layer.height;
+    copy.getContext('2d').drawImage(layer,0,0);
+    layer.width = Math.round(layer.clientWidth*scale);
+    layer.height = Math.round(layer.clientHeight*scale);
+    ctx.scale(scale,scale);
+    ctx.drawImage(copy,0,0,copy.width/previous,copy.height/previous);
+  }
+  ink.lineCap = ink.lineJoin = 'round';
+  ink.strokeStyle = ink.fillStyle = '#191919';
+}
+resize();
+window.addEventListener('resize',resize);
+// Gaps stay fixed throughout a pass, even when the pointer moves slowly.
+function wornRubber(){
+  const tile=document.createElement('canvas');
+  tile.width=tile.height=72;
+  const mask=tile.getContext('2d');
+  mask.fillRect(0,0,72,72);
+  mask.globalCompositeOperation='destination-out';
+  for(let i=0;i<95;i++){
+    mask.beginPath();
+    mask.ellipse(Math.random()*72,Math.random()*72,1+Math.random()*2.6,1+Math.random(),Math.random()*Math.PI,0,2*Math.PI);
+    mask.fill();
+  }
+  return ink.createPattern(tile,'repeat');
+}
+paper.onpointerdown = e => {
+  closePicker();
+  if(pen || e.button !== 0) return;
+  if(paper.hasPointerCapture(e.pointerId) === false && e.isTrusted) paper.setPointerCapture(e.pointerId);
+  const phase = Math.random()*Math.PI*2;
+  const x=e.clientX, y=e.clientY;
+  const erase=eraser.ariaPressed==='true';
+  ink.globalCompositeOperation=erase?'destination-out':'source-over';
+  ink.strokeStyle=ink.fillStyle=erase?wornRubber():shade;
+  const offset=erase?0:6;
+  const a=x+offset*Math.cos(phase), b=y+offset*Math.sin(phase);
+  pen={id:e.pointerId,x,y,a,b,startX:a,startY:b,phase,d:0,erase};
+  ink.beginPath();
+  ink.arc(a,b,erase?12:1.6,0,2*Math.PI);
+  ink.fill();
+  if(erase) smudge(a,b);
+};
+function drag(e){
+  const p=pen;
+  if(!p || e.pointerId!==p.id) return;
+  const dx=e.clientX-p.x, dy=e.clientY-p.y;
+  const length=Math.hypot(dx,dy);
+  if(!length) return;
+  // Sample by distance so a slow stroke drifts just as much as a fast one.
+  const n=Math.ceil(length/2), step=length/n;
+  const follow=1-Math.exp(-step/7);
+  ink.beginPath();
+  ink.moveTo(p.a,p.b);
+  for(let i=0;i<n;i++){
+    p.d+=step;
+    p.x+=dx/n; p.y+=dy/n;
+    const angle=p.phase+p.d/32+0.36*Math.sin(p.d/9);
+    const radius=p.erase?0:6+10*Math.sin(p.d/36);
+    let x=p.x+radius*Math.cos(angle), y=p.y+radius*Math.sin(angle);
+    const u=x-p.startX, v=y-p.startY, gap=Math.hypot(u,v);
+    if(!p.erase && p.d>55 && gap<15 && gap>0){
+      x=p.startX+15*u/gap;
+      y=p.startY+15*v/gap;
+    }
+    p.a+=(x-p.a)*follow;
+    p.b+=(y-p.b)*follow;
+    if(p.erase){
+      p.a=x; p.b=y;
+      if(p.d%15<step) smudge(x,y);
+    }
+    ink.lineTo(p.a,p.b);
+  }
+  ink.lineWidth=p.erase?24:3.2+0.65*Math.sin(p.d/23+p.phase);
+  ink.stroke();
+}
+paper.onpointermove=drag;
+paper.onpointerup=e=>{
+  if(pen?.id!==e.pointerId) return;
+  drag(e);
+  pen=null;
+};
+paper.onpointercancel=paper.onlostpointercapture=e=>{
+  if(pen?.id===e.pointerId) pen=null;
+};
+window.addEventListener('blur',()=>pen=null);
+paper.oncontextmenu=e=>e.preventDefault();
+</script>
+</html>

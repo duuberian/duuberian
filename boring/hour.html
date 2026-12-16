@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Hour</title>
+<link rel="stylesheet" href="games-nav.css">
+<style>
+body {margin:0;min-height:100dvh;display:grid;place-items:center;color:#171715;background:white}
+time {font:clamp(24px,15vw,144px) monospace}
+</style>
+<a class="games-nav" href="index.html">List of Games</a>
+<time role="timer">01:00:00</time>
+<script>
+const hour = 3600000;
+const clock = document.querySelector('time');
+const key = 'one-hour-v1';
+let remaining = hour, stamp = Date.now(), away = true;
+try {
+  const saved = JSON.parse(sessionStorage.getItem(key));
+  if (saved?.remaining > 0 && Number.isFinite(saved.stamp)) {
+    remaining = saved.remaining;
+    stamp = saved.stamp;
+  }
+} catch {}
+
+function tick() {
+  const now = Date.now();
+  const elapsed = Math.max(0, now - stamp);
+  stamp = now;
+  remaining += away ? elapsed : -elapsed;
+  if (remaining <= 0) remaining = hour + remaining % hour;
+  const seconds = Math.ceil(remaining / 1000);
+  const digits = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+  const value = digits.map(n => String(n).padStart(2,'0')).join(':');
+  if (clock.textContent !== value) clock.textContent = value;
+}
+function switchMode(isAway) {
+  tick();
+  away = isAway;
+  try {
+    if (away) sessionStorage.setItem(key, JSON.stringify({remaining,stamp}));
+    else sessionStorage.removeItem(key);
+  } catch {}
+}
+function sync() { switchMode(document.hidden || !document.hasFocus()); }
+document.addEventListener('visibilitychange',sync);
+window.addEventListener('blur',()=>switchMode(true));
+window.addEventListener('focus',sync);
+window.addEventListener('pagehide',()=>switchMode(true));
+window.addEventListener('pageshow',sync);
+sync();
+setInterval(tick,100);
+</script>
+</html>

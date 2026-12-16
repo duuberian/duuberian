@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Test</title>
+<link rel="stylesheet" href="games-nav.css">
+<style>
+body {margin:0;min-height:100dvh;display:grid;place-items:center;background:#fdfcf9;color:#171715;font:16px Arial,sans-serif;touch-action:manipulation;user-select:none}
+main {text-align:center;width:min(90vw,640px)}
+header {display:flex;justify-content:space-between;color:#66645e;font:16px monospace}
+h1 {font:600 clamp(28px,8.5vw,64px) monospace;letter-spacing:-.05em;margin:1em 0 .5em}
+input {width:100%;box-sizing:border-box;text-align:center;background:none;border:none;border-bottom:2px solid #171715;outline:none;padding:12px 0;font:clamp(22px,7vw,40px) monospace;color:inherit}
+input.bad {color:#af3928;border-color:currentColor}
+p {color:#66645e;margin-top:28px}
+a {color:inherit}
+</style>
+<a class="games-nav" href="index.html">List of Games</a>
+<main>
+<header>Typing Test <span id="count"></span></header>
+<h1 aria-live="polite"></h1>
+<input autofocus aria-label="Type the displayed word" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+<p>Type each word to continue</p>
+<a href="typing.html" hidden>Try again</a>
+</main>
+<script>
+const sets=[
+ 'almost always almond', 'planet please player', 'quiet quite quilt',
+ 'typing timing trying', 'desert dessert desire', 'window winter winner',
+ 'perfect perhaps person', 'correct collect connect', 'patience patient pattern',
+ 'finished finally finance'
+].map(row=>row.split(' '));
+const field=document.querySelector('input'), title=document.querySelector('h1');
+const count=document.querySelector('#count');
+let clicks=0, index=0, swaps=0, letters=0, start;
+function show(){
+  title.textContent=sets[index][swaps%3];
+  count.textContent=(index+1)+' / '+sets.length;
+}
+show();
+document.addEventListener('click',e=>{
+  clicks++;
+  if(!field.hidden && e.target!==field) field.focus();
+});
+field.oninput=e=>{
+  if(e.isComposing || field.hidden) return;
+  const typed=field.value;
+  if(!typed) {field.classList.remove('bad');return}
+  start??=performance.now();
+  const target=title.textContent;
+  if(clicks<3 && swaps<3 && target.startsWith(typed) &&
+     typed.length >= (swaps===0 ? 3 : target.length-1)){
+    swaps++;
+    show();
+  }
+  field.classList.toggle('bad',!title.textContent.startsWith(typed));
+  if(typed!==title.textContent) return;
+  letters+=typed.length+1;
+  field.value='';
+  swaps=0;
+  if(++index<sets.length) return show();
+  field.hidden=true;
+  title.textContent=Math.round((letters-1)*12000/Math.max(1,performance.now()-start))+' WPM';
+  document.querySelector('p').textContent='All 10 words complete';
+  document.querySelector('main a').hidden=false;
+};
+</script>
+</html>

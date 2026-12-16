@@ -1,0 +1,11 @@
+.games-nav {
+  position:fixed; z-index:100;
+  top:calc(12px + env(safe-area-inset-top));
+  left:calc(12px + env(safe-area-inset-left));
+  display:flex; align-items:center;
+  height:40px; padding:0 14px;
+  border:1px solid #dfded9; border-radius:10px;
+  background:#fdfcf9; color:#171715;
+  font:600 14px Arial,sans-serif; text-decoration:none;
+}
+.games-nav:hover,.games-nav:focus-visible {border-color:currentColor;background:#efeee9}
