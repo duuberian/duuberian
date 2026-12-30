@@ -3,21 +3,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>List of Games</title>
+<link rel="icon" href="/home-assets/favicon.svg">
 <link rel="stylesheet" href="line.css">
 <link rel="stylesheet" href="boxes.css">
 <style>
 .sample {display:grid;grid-template-columns:repeat(5,24px);gap:10px}
 * {box-sizing:border-box}
 body {margin:0;background:#fdfcf9;color:#171715;font-family:Arial,sans-serif}
-main {padding:clamp(56px,12vh,132px) 20px 48px;text-align:center}
-h1 {margin:0 auto clamp(50px,8vh,84px);font-size:clamp(34px,6vw,80px);letter-spacing:-.072em;line-height:1.03;text-wrap:balance}
-nav {display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
-a {width:min(100%,346px);color:inherit;text-decoration:none;font-size:24px;letter-spacing:-.045em;font-weight:700}
-a:first-child::before,.preview {content:"";display:block;aspect-ratio:1.55;margin-bottom:16px;border-radius:18px;border:1px solid #dfded9;background:radial-gradient(circle closest-side,#000 54%,transparent 55%),#efeee9}
-a:first-child:hover::before,a:hover .preview {border-color:currentColor}
-a:focus-visible {outline:2px solid;outline-offset:7px}
+main {max-width:1340px;margin:auto;padding:20px clamp(14px,4vw,46px) 44px;text-align:center}
+a {color:inherit;text-decoration:none}
+.home {display:block;width:fit-content;padding:12px 4px;font-size:15px;font-weight:600}
+.home:hover {text-decoration:underline}
+h1 {margin:clamp(16px,4vh,46px) auto clamp(30px,6vh,68px);font-size:clamp(34px,6vw,80px);letter-spacing:-.072em;line-height:1.03;text-wrap:balance}
+nav {--gap:clamp(16px,2.5vw,32px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap)}
+nav a {width:calc((100% - 3*var(--gap))/4);font-size:clamp(17px,2vw,24px);letter-spacing:-.045em;font-weight:700;scroll-margin:24px}
+nav a:first-child::before,.preview {content:"";display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;aspect-ratio:1.55;margin-bottom:12px;border-radius:16px;border:1px solid #dfded9;background:#efeee9;overflow:hidden}
+nav a:first-child::before {background:radial-gradient(circle closest-side,#000 54%,transparent 55%),#efeee9}
+nav a:first-child:hover::before,a:hover .preview,a:target .preview {border-color:currentColor}
+a:focus-visible {outline:2px solid;outline-offset:5px}
+@media(max-width:940px){nav a {width:calc((100% - 2*var(--gap))/3)}}
+@media(max-width:660px){
+  nav a {width:calc((100% - var(--gap))/2)}
+  .sample {scale:.68}
+  .preview {font-size:clamp(19px,5.5vw,32px)!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  nav a {transition:transform .2s cubic-bezier(.2,.8,.3,1)}
+  nav a:is(:hover,:focus-visible) {transform:translateY(-4px)}
+  nav a:active {transform:scale(.97)}
+}
 </style>
 <main>
+<a class="home" href="/">← Home</a>
 <h1>List of Games</h1>
 <nav aria-label="Games">
 <a href="button.html">Button</a>
@@ -26,12 +43,11 @@ a:focus-visible {outline:2px solid;outline-offset:7px}
 <a href="hour.html"><span class="preview" aria-hidden="true" style="font:42px monospace">01:00:00</span>One Hour</a>
 <a href="draw.html"><span class="preview"><svg aria-hidden="true" width="65%" viewBox="0 0 220 130"><path d="M149 36 C120 4 64 18 61 50 S72 110 110 109 S169 83 158 48" fill="none" stroke="#191919" stroke-width="4" stroke-linecap="round"/></svg></span>Draw</a>
 <a href="typing.html"><span class="preview" aria-hidden="true" style="font: bold 34px monospace"><span>typ<s>ing</s>o│</span></span>Typing Test</a>
-<a href="/desert-ridge/"><span class="preview"><svg aria-hidden="true" width="65%" viewBox="0 0 220 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<a id="desert-ridge" href="/desert-ridge/"><span class="preview"><svg aria-hidden="true" width="65%" viewBox="0 0 220 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="143" cy="42" r="15" fill="#da884b" stroke="none"/>
   <path d="M12 88 50 66 69 68 95 41 115 66 128 70 143 82M98 91 164 76 180 63 208 88M30 99H190"/>
   <path d="M95 41 89 65 102 61 98 73"/>
 </svg></span>Desert Ridge</a>
 </nav>
-<style>.preview {display:grid;place-items:center;background:#efeee9}</style>
 </main>
 </html>
