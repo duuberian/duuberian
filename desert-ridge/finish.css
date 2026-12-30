@@ -140,3 +140,83 @@ dd {text-align:right;margin:0}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after {transition:none!important}
 }
+
+/* West road instruments. Canvas defaults above apply to the viewport only. */
+body:not(.crossing) .west,.crossing .classic,#hud #carve {display:none}
+#navKit {top:var(--top);left:var(--side);display:flex;gap:10px;align-items:flex-start}
+#hud #mapKey {position:relative;width:106px;height:106px;padding:0;background:#2d231a44;border:1px solid #f8dbac99;overflow:visible}
+#radar,#basin {position:static;inset:auto;outline:none}
+#radar {pointer-events:none}
+#mapKey span,#course,#speed,#actions button,#chart {font:bold 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+#mapKey span {position:absolute;bottom:-8px;background:#251e17e0;padding:3px 8px;border-radius:3px;white-space:nowrap}
+#course,#speed {display:flex;gap:7px;align-items:center;background:#191711ab;border-radius:4px;padding:4px 10px;color:#fff7e6}
+#course {position:absolute;top:119px;left:0;white-space:nowrap}
+#bearing {font:bold 18px/1 monospace;color:var(--gold)}
+#actions {bottom:var(--side);left:var(--side);display:flex;gap:7px}
+#hud #actions button,#chart button {width:auto;padding:0 14px;height:42px;display:flex;gap:8px;align-items:center;border-radius:4px;background:#221910bd;border:1px solid #ffedcf87}
+#hud #actions button:hover,#chart button:hover {background:#35281d}
+#hud #actions #use {background:var(--gold);color:#251708;border:0}
+#speed {bottom:var(--side);right:var(--side);padding:12px;color:var(--gold);font-size:14px}
+#speed:empty,.mounted :is(#ammo,#pip,#lure,#fire,#scope,#zoom,#joy span),.scoped #navKit {display:none!important}
+#chart {border:1px solid #eac5935c;border-radius:7px;color:var(--warm);padding:16px;width:min(980px,96vw);max-width:none;max-height:96dvh;background:#1d1916f7}
+#chart::backdrop {background:#19130fbe;backdrop-filter:blur(6px)}
+#chart header,#chart footer,.legend {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#chart header {margin-bottom:14px}
+#chart h2 {margin:0 10px 0 0}
+#fold {margin-left:auto}
+#basin {display:block;height:auto;aspect-ratio:1360/410;cursor:crosshair;border-radius:4px;touch-action:none}
+.legend {margin:13px 0;color:#fff;justify-content:center;gap:5px 20px}
+.legend b:nth-child(2) {color:#ff8864}
+.legend b:nth-child(3) {color:#89e5d9}
+.legend b:nth-child(4),#destination {color:var(--gold)}
+#chart footer {justify-content:center}
+#panel #switchMode {color:var(--gold)}
+@media(max-width:760px),(any-pointer:coarse){
+ #hud #mapKey {width:70px;height:70px}
+ #navKit {left:max(9px,env(safe-area-inset-left))}
+ #course {top:84px;font-size:9px;gap:4px;padding:4px 6px}
+ #mapKey span {font-size:9px}
+ .crossing #hud #ammo {left:auto;right:calc(var(--side) + 102px);top:var(--top)}
+ .crossing #tips {top:calc(var(--top) + 51px);left:auto;right:var(--side);max-width:calc(100vw - 122px);transform:none;font-size:10px}
+ #actions {bottom:calc(var(--base) + var(--pad) + 21px);left:var(--side);flex-direction:column-reverse}
+ #hud #actions button {font-size:10px;justify-content:center;padding:0 11px}
+ #hud #actions:has(#use:not([hidden])) #lure {display:none}
+ .mounted #hud #carve {display:grid;bottom:var(--base);width:74px;height:74px;text-transform:uppercase}
+ #speed {top:var(--top);bottom:auto;right:calc(var(--side) + 102px);font-size:11px}
+ .crossing #feedback {max-width:70vw;white-space:normal;top:31%}
+ .crossing #threat {max-width:85vw;top:max(19%,85px)}
+ .crossing #counter {letter-spacing:.045em}
+ #chart {padding:10px;font-size:10px}
+ #chart header,#chart footer,.legend {gap:6px}
+ #chart button {padding:0 7px}
+ #chart footer span {width:100%;text-align:center}
+}
+@media(max-height:460px) and (any-pointer:coarse){
+ #hud #mapKey {width:60px;height:60px}
+ #course {top:74px}
+ #actions {left:calc(var(--pad) + 30px);bottom:var(--base)}
+ .crossing #feedback {top:34%}
+ #chart {padding:7px}
+ #chart footer span {display:none}
+ #chart header,.legend {margin:4px 0}
+ #basin {max-height:52dvh}
+}
+@media(max-width:550px){
+ #basin {height:37dvh}
+ #chart h2 {font-size:11px}
+ #chart {letter-spacing:.015em}
+ #chart footer {display:grid;grid-template-columns:1fr 1fr}
+ #chart footer span {grid-column:1/-1}
+ #chart button {justify-content:center}
+ .crossing #feedback {max-width:92vw}
+}
+body:not(.crossing) .west,.crossing .classic {display:none!important}
+@media(max-width:550px){#basin{height:auto;aspect-ratio:1.87}}
+@media(max-height:460px) and (any-pointer:coarse){
+ #actions {left:calc(max(5vw,env(safe-area-inset-left)) + var(--pad) + 15px)}
+}
+#hud #actions #use.blocked {background:#2c211ad1;color:#fff0d4}
+#hud #actions:has(#use.blocked) #lure {display:flex}
+#hud #actions:has(#use.blocked) #use {display:none}
+#hud #actions #lure.waiting {color:var(--gold)}
+@media(max-width:380px){.crossing #tips{max-width:calc(100vw - 149px);font-size:9px}}

@@ -1,10 +1,20 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Desert Ridge · v17.0</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Desert Ridge · v18.0</title>
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="./ridge.js?v=17.0">
-<link rel="stylesheet" href="finish.css?v=17.0">
-<div id="boot"><h1>DESERT <em>RIDGE</em></h1><div id="rail"><div id="meter"></div></div><p id="status" role="status">v17.0 · Loading the valley…</p></div>
+<link rel="modulepreload" href="./ridge.js?v=18.0">
+<link rel="stylesheet" href="finish.css?v=18.0">
+<div id="boot"><h1>DESERT <em>RIDGE</em></h1><div id="rail"><div id="meter"></div></div><p id="status" role="status">v18.0 · Surveying the west road…</p></div>
 <div id="glass"></div><div id="hurt"></div>
-<div id="hud"><div id="threat" hidden></div>
+<div id="hud">
+<div id="navKit" class="west">
+  <button id="mapKey" title="Map (M)" aria-label="Open map"><canvas id="radar" width="240" height="240"></canvas><span><kbd class="desktop">M · </kbd>MAP</span></button>
+  <div id="course"><span id="bearing">↑</span><span id="distance"></span></div>
+</div>
+<div id="actions" class="west">
+  <button id="lure"><kbd class="desktop">T</kbd> Thumper</button>
+  <button id="use" hidden></button>
+</div>
+<div id="speed" class="west"></div>
+<button id="carve" class="touch west">Slide</button><div id="threat" hidden></div>
 <svg id="reticle" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="a" width="21" height="12" patternUnits="userSpaceOnUse" x="50%"><path d="M.6 3V9" stroke="#191410" stroke-width="1"/></pattern>
 <pattern id="b" width="12" height="21" patternUnits="userSpaceOnUse" y="50%"><path d="M3 .6H9" stroke="#191410" stroke-width="1"/></pattern>
@@ -14,11 +24,19 @@
 <g stroke="#161411" stroke-width="3"><line y1="50%" y2="50%" x2="14%"/><line x1="86%" y1="50%" x2="100%" y2="50%"/><line x1="50%" x2="50%" y1="85%" y2="100%"/></g><circle cx="50%" cy="50%" r="2" fill="#dd3f24" stroke="#fff1ca" stroke-width=".65"/></svg>
 <div id="pip"></div><div id="hit" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36"><path d="M6 6l6 6M24 24l6 6M6 30l6-6M24 12l6-6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div><div id="feedback" role="status" hidden></div><div id="guide" hidden></div><div id="counter"></div><div id="hp"><div id="life"></div></div>
 <div id="tips">
-  <span class="desktop"><kbd>WASD</kbd> Move · <kbd>Q</kbd> Scope · <kbd>Z</kbd> Zoom · <kbd>Click</kbd> Fire · <kbd>P</kbd> Menu</span>
-  <span class="mobile">Left stick to move · Drag to aim · Tap ⊕ to scope</span>
+ <span class="west desktop"><kbd>T</kbd> Plant thumper · <kbd>E</kbd> Ride / steal · <kbd>M</kbd> Map · <kbd>P</kbd> Guide</span>
+ <span class="west mobile">Plant a thumper. Stay near it.</span>
+  <span class="classic desktop"><kbd>WASD</kbd> Move · <kbd>Q</kbd> Scope · <kbd>Z</kbd> Zoom · <kbd>Click</kbd> Fire · <kbd>P</kbd> Menu</span>
+  <span class="classic mobile">Left stick to move · Drag to aim · Tap ⊕ to scope</span>
 </div>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15"/></svg></button><button id="pause" aria-label="Pause" title="Menu (P or Esc)" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg></button><button id="ammo" aria-label="Reload" title="Reload (R)"></button>
 <div class="touch" id="joy" aria-label="Move"><b></b><span>SPRINT</span></div><button class="touch" id="scope" aria-label="Scope"><svg viewBox="0 0 32 32" width="31" height="31" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="16" cy="16" r="11"/><path d="M16 1v10m0 10v10M1 16h10m10 0h10"/><circle cx="16" cy="16" r="1"/></svg></button><button class="touch" id="zoom" aria-label="Zoom">+</button><button class="touch" id="fire">FIRE</button></div>
+<dialog id="chart" aria-label="West road map">
+ <header><h2>West road</h2><strong id="destination"></strong><button id="fold" autofocus>Close ×</button></header>
+ <canvas id="basin" width="1360" height="410" aria-label="Road to the west gate. Select a waypoint or use the route buttons below."></canvas>
+ <div class="legend"><b>▲ You</b><b>● Patrol</b><b>■ Free pickup</b><b>◯ Target</b></div>
+ <footer><span>Tap to mark, or track:</span><button data-site="-1">Nearest patrol</button><button data-site="0">Ridge</button><button data-site="1">Ambush</button><button data-site="2">West gate</button></footer>
+</dialog>
 <dialog id="panel" aria-labelledby="title" aria-describedby="sub">
   <div class="menu">
     <section>
@@ -27,12 +45,16 @@
       <p id="sub"></p>
       <button id="resume" autofocus>Resume</button>
       <button id="restart">Restart</button>
-      <nav><a href="/boring/#desert-ridge">← All games</a><a href="credits.txt" target="_blank" rel="noopener">Credits ↗</a></nav>
+      <button id="switchMode"></button><nav><a href="/boring/#desert-ridge">← All games</a><a href="credits.txt" target="_blank" rel="noopener">Credits ↗</a></nav>
     </section>
     <section class="help">
       <h2>Field guide</h2>
-      <p>Clear all 20 guards along the road. When a warning appears, leave the scope and move sideways to dodge.</p>
+      <p class="west">Intercept six patrols and reach the west gate. Guards who get inside escape. Clear a pickup’s crew to steal it. Keep the engine intact.</p>
+      <p class="classic">Clear all 20 guards along the road. When a warning appears, leave the scope and move sideways to dodge.</p>
       <dl class="desktop">
+        <dt class="west">Map / plant thumper</dt><dd class="west">M / T</dd>
+        <dt class="west">Board nearby / exit</dt><dd class="west">E</dd>
+        <dt class="west">Steer / speed / slide</dt><dd class="west">A D / W S / Space</dd>
         <dt>Move</dt><dd>WASD</dd>
         <dt>Sprint / walk</dt><dd>Shift / C</dd>
         <dt>Aim</dt><dd>Mouse / arrows</dd>
@@ -43,6 +65,8 @@
         <dt>Menu</dt><dd>P / Esc</dd>
       </dl>
       <dl class="mobile">
+        <dt class="west">Call a worm</dt><dd class="west">Thumper → Ride</dd>
+        <dt class="west">Steer / speed</dt><dd class="west">Left stick</dd>
         <dt>Move</dt><dd>Left stick</dd>
         <dt>Sprint</dt><dd>Push stick up</dd>
         <dt>Aim</dt><dd>Drag scene</dd>
@@ -54,7 +78,7 @@
     </section>
   </div>
 </dialog>
-<script type="module">import('./ridge.js?v=17.0').catch(e=>{console.error(e);document.getElementById('status').textContent='The valley could not load. Refresh to try again.'})</script><!--
+<script type="module">import('./ridge.js?v=18.0').catch(e=>{console.error(e);document.getElementById('status').textContent='The valley could not load. Refresh to try again.'})</script><!--
 The MIT License
 
 Copyright © 2010-2025 three.js authors
