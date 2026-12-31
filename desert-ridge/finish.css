@@ -328,3 +328,6 @@ body:has(#chart[open]) :is(#hud,#hurt){visibility:hidden}
   background:linear-gradient(to right,var(--gold) var(--left),#d69a59 var(--left));
   box-shadow:0 0 0 1px #29170888,0 2px 15px #1b120f36;
 }
+
+/* Let the cast and climb play through without a premature exit prompt. */
+.boarding #hud :is(#carve,#joy,#use,#speed,#pip),.crossing:has(#lure.waiting) #pip {display:none!important}
