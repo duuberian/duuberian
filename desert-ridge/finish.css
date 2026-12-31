@@ -12,7 +12,7 @@
 .mobile,.touch {display:none}
 body {margin:0;overflow:hidden;background:#201c18;color:var(--warm);font:600 12px Arial,sans-serif;user-select:none}
 canvas,#hud,#hurt,#glass,#boot {position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-canvas {cursor:none;pointer-events:auto;touch-action:none;outline:none}
+canvas {cursor:crosshair;pointer-events:auto;touch-action:none;outline:none}
 button,a {color:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:background-color .16s,color .16s,opacity .2s,scale .16s var(--ease)}
 button {display:grid;place-items:center;font:inherit;background:#19150f66;border:1px solid #fff7}
 :is(button,a):focus-visible {outline:2px solid white;outline-offset:3px}
@@ -215,8 +215,34 @@ body:not(.crossing) .west,.crossing .classic {display:none!important}
 @media(max-height:460px) and (any-pointer:coarse){
  #actions {left:calc(max(5vw,env(safe-area-inset-left)) + var(--pad) + 15px)}
 }
-#hud #actions #use.blocked {background:#2c211ad1;color:#fff0d4}
-#hud #actions:has(#use.blocked) #lure {display:flex}
-#hud #actions:has(#use.blocked) #use {display:none}
-#hud #actions #lure.waiting {color:var(--gold)}
 @media(max-width:380px){.crossing #tips{max-width:calc(100vw - 149px);font-size:9px}}
+
+
+/* Mouse capture prompt, and a ground marker shared by both renderers. */
+#captureNote {
+  display:flex;align-items:center;gap:9px;bottom:max(8%,46px);left:50%;transform:translateX(-50%);
+  padding:9px 13px;border:1px solid #ffda9966;background:#211a13df;border-radius:5px;
+  font:700 12px var(--mono);white-space:nowrap
+}
+#captureNote svg {color:var(--gold)}
+#captureNote span {border-left:1px solid #fff5;padding-left:10px;color:#ffdfab;font-size:11px}
+#landing {top:0;left:0;z-index:1;color:#ffdf8c}
+#landing svg {position:absolute;left:-40px;top:-50px;filter:drop-shadow(0 1px 1px #231309) drop-shadow(0 0 1px #371e0b)}
+#landing.blocked {color:#ff946c}
+#landing:not(.blocked) .cross,#landing.blocked .pin,#hud:has(#landing:not([hidden])) :is(#pip,#tips) {display:none}
+#dropHint {
+  position:absolute;left:0;bottom:47px;transform:translateX(-50%);white-space:nowrap;
+  background:#211a13e6;padding:6px 9px;border-radius:4px;font:700 11px/1.3 var(--mono)
+}
+#hud #actions #lure {touch-action:none;white-space:nowrap}
+#hud #actions #lure:is(.waiting,.aiming) {color:var(--gold);border-color:var(--gold)}
+#hud #actions #lure.waiting {
+  background:linear-gradient(var(--gold),var(--gold)) 0 100% / var(--arrival) 3px no-repeat,#221910de;
+  min-width:128px;justify-content:center
+}
+#lure.waiting kbd {display:none}
+@media(max-width:760px),(any-pointer:coarse){
+  #hud #actions #lure.waiting {min-width:110px}
+  #landing svg {scale:.74;transform-origin:50% 78%}
+  #dropHint {bottom:36px;font-size:10px}
+}

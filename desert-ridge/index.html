@@ -1,8 +1,8 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Desert Ridge · v18.0</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Desert Ridge · v18.1</title>
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="./ridge.js?v=18.0">
-<link rel="stylesheet" href="finish.css?v=18.0">
-<div id="boot"><h1>DESERT <em>RIDGE</em></h1><div id="rail"><div id="meter"></div></div><p id="status" role="status">v18.0 · Surveying the west road…</p></div>
+<link rel="modulepreload" href="./ridge.js?v=18.1">
+<link rel="stylesheet" href="finish.css?v=18.1">
+<div id="boot"><h1>DESERT <em>RIDGE</em></h1><div id="rail"><div id="meter"></div></div><p id="status" role="status">v18.1 · Surveying the west road…</p></div>
 <div id="glass"></div><div id="hurt"></div>
 <div id="hud">
 <div id="navKit" class="west">
@@ -10,8 +10,18 @@
   <div id="course"><span id="bearing">↑</span><span id="distance"></span></div>
 </div>
 <div id="actions" class="west">
-  <button id="lure"><kbd class="desktop">T</kbd> Thumper</button>
+  <button id="lure" title="Tap to plant · Hold and aim to choose a spot"><kbd class="desktop">T</kbd><span id="lureText">Plant thumper</span></button>
   <button id="use" hidden></button>
+</div>
+<div id="captureNote" hidden><svg width="15" height="19" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="1" width="12" height="18" rx="6"/><path d="M8 4v5"/></svg>Click to lock mouse <span>Esc to release</span></div>
+<div id="landing" hidden aria-hidden="true">
+ <span id="dropHint"></span>
+ <svg viewBox="-40 -50 80 64" width="80" height="64" fill="none" stroke="currentColor" stroke-width="2">
+  <ellipse cx="0" cy="0" rx="33" ry="9" fill="currentColor" fill-opacity=".17"/>
+  <path d="M-38 0h10M28 0h10M0-13v8M0 6v7"/>
+  <path class="pin" d="M-4-39h8v10H2v11l-2 4-2-4v-11h-2z" fill="currentColor"/>
+  <path class="cross" d="M-7-37l14 14m0-14l-14 14" stroke-width="4"/>
+ </svg>
 </div>
 <div id="speed" class="west"></div>
 <button id="carve" class="touch west">Slide</button><div id="threat" hidden></div>
@@ -24,8 +34,8 @@
 <g stroke="#161411" stroke-width="3"><line y1="50%" y2="50%" x2="14%"/><line x1="86%" y1="50%" x2="100%" y2="50%"/><line x1="50%" x2="50%" y1="85%" y2="100%"/></g><circle cx="50%" cy="50%" r="2" fill="#dd3f24" stroke="#fff1ca" stroke-width=".65"/></svg>
 <div id="pip"></div><div id="hit" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36"><path d="M6 6l6 6M24 24l6 6M6 30l6-6M24 12l6-6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div><div id="feedback" role="status" hidden></div><div id="guide" hidden></div><div id="counter"></div><div id="hp"><div id="life"></div></div>
 <div id="tips">
- <span class="west desktop"><kbd>T</kbd> Plant thumper · <kbd>E</kbd> Ride / steal · <kbd>M</kbd> Map · <kbd>P</kbd> Guide</span>
- <span class="west mobile">Plant a thumper. Stay near it.</span>
+ <span class="west desktop"><kbd>T</kbd> Tap to plant · Hold to aim &amp; release · <kbd>E</kbd> Ride · <kbd>M</kbd> Map</span>
+ <span class="west mobile">Tap to plant · Hold &amp; drag to aim</span>
   <span class="classic desktop"><kbd>WASD</kbd> Move · <kbd>Q</kbd> Scope · <kbd>Z</kbd> Zoom · <kbd>Click</kbd> Fire · <kbd>P</kbd> Menu</span>
   <span class="classic mobile">Left stick to move · Drag to aim · Tap ⊕ to scope</span>
 </div>
@@ -49,7 +59,7 @@
     </section>
     <section class="help">
       <h2>Field guide</h2>
-      <p class="west">Intercept six patrols and reach the west gate. Guards who get inside escape. Clear a pickup’s crew to steal it. Keep the engine intact.</p>
+      <p class="west">Intercept six patrols and reach the west gate. Guards who get inside escape. Clear a pickup’s crew to steal it. Keep the engine intact. Tap to plant a thumper, or hold and aim at the sand, then release. Stay close until the worm arrives.</p>
       <p class="classic">Clear all 20 guards along the road. When a warning appears, leave the scope and move sideways to dodge.</p>
       <dl class="desktop">
         <dt class="west">Map / plant thumper</dt><dd class="west">M / T</dd>
@@ -61,11 +71,11 @@
         <dt>Scope / zoom</dt><dd>Q / Z</dd>
         <dt>Fire</dt><dd>Click / Space</dd>
         <dt>Reload</dt><dd>R</dd>
-        <dt>Mouse capture / HUD</dt><dd>L / H</dd>
+        <dt>Lock mouse / HUD</dt><dd>L / H</dd>
         <dt>Menu</dt><dd>P / Esc</dd>
       </dl>
       <dl class="mobile">
-        <dt class="west">Call a worm</dt><dd class="west">Thumper → Ride</dd>
+        <dt class="west">Call a worm</dt><dd class="west">Plant → Ride</dd>
         <dt class="west">Steer / speed</dt><dd class="west">Left stick</dd>
         <dt>Move</dt><dd>Left stick</dd>
         <dt>Sprint</dt><dd>Push stick up</dd>
@@ -78,7 +88,7 @@
     </section>
   </div>
 </dialog>
-<script type="module">import('./ridge.js?v=18.0').catch(e=>{console.error(e);document.getElementById('status').textContent='The valley could not load. Refresh to try again.'})</script><!--
+<script type="module">import('./ridge.js?v=18.1').catch(e=>{console.error(e);document.getElementById('status').textContent='The valley could not load. Refresh to try again.'})</script><!--
 The MIT License
 
 Copyright © 2010-2025 three.js authors
