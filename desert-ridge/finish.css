@@ -48,15 +48,22 @@ h1 em {font-style:normal;color:var(--gold)}
 #reticle g {opacity:.62;stroke-width:.86}
 #reticle rect {opacity:.58}
 #reticle circle {r:1.55px;stroke-width:.4}
-#tips,#counter,#feedback,#guide,#threat,#hp {left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
+#tips,#vitals,#feedback,#guide,#threat {left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
 #tips,#feedback,#guide,#threat {background:var(--ink);padding:8px 13px;border-radius:4px;letter-spacing:.03em}
 #tips {top:calc(var(--top) + 5px);font-weight:500;max-width:calc(100vw - 240px);white-space:normal;line-height:1.4;transition:opacity .25s,translate .25s var(--ease)}
 .field #tips {opacity:0;translate:0 -6px}
 kbd,dd {font:700 1em var(--mono);color:var(--gold)}
-#counter {bottom:max(2vh,env(safe-area-inset-bottom));font-size:clamp(10px,.85vw,15px);letter-spacing:.16em;color:#fff9ec}
-#hp {bottom:max(6px,env(safe-area-inset-bottom));height:3px;width:115px;border-radius:2px;overflow:hidden;background:#211d19ab}
-#life {height:100%;background:linear-gradient(90deg,#ff855b,#ffc38b);transition:width .24s var(--ease)}
-#feedback,#guide {bottom:max(7vh,46px);font:700 11px/1.4 var(--mono);letter-spacing:.09em}
+#air {pointer-events:none}
+#shooter {width:24px;height:22px;top:-11px;left:-12px;color:#ffb03d;filter:drop-shadow(0 1px 2px #210b03);stroke:#391407;stroke-width:1.3;stroke-linejoin:round}
+#shooter.firing {color:#ff4b25}
+#vitals {bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 12px;background:#18150fd1;border-radius:4px}
+#counter {font:700 11px var(--mono);color:#fff5e2;letter-spacing:.08em;border-left:1px solid #fff5;padding-left:12px}
+#hp {display:flex;align-items:center;gap:7px;color:#ffcd83;font:700 14px/1 var(--mono)}
+#hp.low {color:#ff7355}
+#hpValue {min-width:3ch;color:#fff5e2;text-align:right}
+#track {height:6px;width:clamp(70px,8vw,132px);background:#fff3;mask:repeating-linear-gradient(to right,#000 0 calc(20% - 2px),transparent calc(20% - 2px) 20%)}
+#life {height:100%;background:currentColor;transition:width .18s var(--ease)}
+#feedback,#guide {bottom:max(7vh,51px);font:700 11px/1.4 var(--mono);letter-spacing:.09em}
 #guide {color:var(--gold)}
 #threat {top:max(16%,66px);font:700 12px var(--mono);letter-spacing:.1em;background:#331a10da}
 #threat::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:#ff9964;transform-origin:left;transform:scaleX(var(--lock))}
@@ -73,8 +80,10 @@ kbd,dd {font:700 1em var(--mono);color:var(--gold)}
   .desktop {display:none!important}
   .touch,.mobile {display:grid}
   #hud #ammo {top:var(--top);bottom:auto;left:max(8px,env(safe-area-inset-left));right:auto;padding:0 8px}
-  #counter {font-size:9px;letter-spacing:.1em;bottom:calc(var(--base) - 24px)}
-  #hp {bottom:calc(var(--base) - 31px)}
+  #vitals {bottom:max(5px,env(safe-area-inset-bottom));padding:6px 9px;gap:8px}
+  #counter {font-size:9px;letter-spacing:.04em;padding-left:8px}
+  #hp {font-size:12px;gap:4px}
+  #track {width:54px}
   #tips {font-size:10px;padding:7px 9px}
   #feedback,#guide {top:max(26%,102px);bottom:auto;font-size:10px;letter-spacing:.04em}
   #threat {font-size:10px;padding:6px 9px}
@@ -331,3 +340,8 @@ body:has(#chart[open]) :is(#hud,#hurt){visibility:hidden}
 
 /* Let the cast and climb play through without a premature exit prompt. */
 .boarding #hud :is(#carve,#joy,#use,#speed,#pip),.crossing:has(#lure.waiting) #pip {display:none!important}
+
+@media(max-width:480px) {
+ .crossing:not(.scoped) #threat {left:auto;right:var(--side);transform:none;max-width:calc(100vw - 135px);font-size:9px;letter-spacing:.05em}
+ .crossing #hud #speed {font-size:10px;padding:10px 5px;white-space:nowrap}
+}
