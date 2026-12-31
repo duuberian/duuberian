@@ -1,12 +1,12 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Desert Ridge · v18.1</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Desert Ridge · v19.0</title>
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="./ridge.js?v=18.1">
-<link rel="stylesheet" href="finish.css?v=18.1">
-<div id="boot"><h1>DESERT <em>RIDGE</em></h1><div id="rail"><div id="meter"></div></div><p id="status" role="status">v18.1 · Surveying the west road…</p></div>
+<link rel="modulepreload" href="./ridge.js?v=19.0">
+<link rel="stylesheet" href="finish.css?v=19.0">
+<div id="boot"><h1>DESERT <em>RIDGE</em></h1><div id="rail"><div id="meter"></div></div><p id="status" role="status">v19.0 · Surveying the west road…</p></div>
 <div id="glass"></div><div id="hurt"></div>
 <div id="hud">
 <div id="navKit" class="west">
-  <button id="mapKey" title="Map (M)" aria-label="Open map"><canvas id="radar" width="240" height="240"></canvas><span><kbd class="desktop">M · </kbd>MAP</span></button>
+  <button id="mapKey" title="Map (M)" aria-label="Open map"><canvas id="radar" width="320" height="320"></canvas><span><kbd class="desktop">M · </kbd>MAP</span></button>
   <div id="course"><span id="bearing">↑</span><span id="distance"></span></div>
 </div>
 <div id="actions" class="west">
@@ -41,11 +41,32 @@
 </div>
 <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15"/></svg></button><button id="pause" aria-label="Pause" title="Menu (P or Esc)" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg></button><button id="ammo" aria-label="Reload" title="Reload (R)"></button>
 <div class="touch" id="joy" aria-label="Move"><b></b><span>SPRINT</span></div><button class="touch" id="scope" aria-label="Scope"><svg viewBox="0 0 32 32" width="31" height="31" stroke="currentColor" fill="none" stroke-width="1.7"><circle cx="16" cy="16" r="11"/><path d="M16 1v10m0 10v10M1 16h10m10 0h10"/><circle cx="16" cy="16" r="1"/></svg></button><button class="touch" id="zoom" aria-label="Zoom">+</button><button class="touch" id="fire">FIRE</button></div>
-<dialog id="chart" aria-label="West road map">
- <header><h2>West road</h2><strong id="destination"></strong><button id="fold" autofocus>Close ×</button></header>
- <canvas id="basin" width="1360" height="410" aria-label="Road to the west gate. Select a waypoint or use the route buttons below."></canvas>
- <div class="legend"><b>▲ You</b><b>● Patrol</b><b>■ Free pickup</b><b>◯ Target</b></div>
- <footer><span>Tap to mark, or track:</span><button data-site="-1">Nearest patrol</button><button data-site="0">Ridge</button><button data-site="1">Ambush</button><button data-site="2">West gate</button></footer>
+<dialog id="chart" aria-label="West Road map">
+ <header>
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>West Road</h2>
+  <button id="patrols" role="switch" aria-checked="false" title="Show enemies on both maps and track the nearest patrol when there is no waypoint"><i></i>Patrols</button>
+  <button id="fold" aria-label="Close map" autofocus><span>Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ </header>
+ <div id="paper">
+  <canvas id="basin" aria-label="North-up map. Click or tap to set a waypoint, drag to pan, scroll or pinch to zoom."></canvas>
+ </div>
+ <footer>
+  <div id="plan">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.8"/></svg>
+   <div><strong id="destination" aria-live="polite"></strong><small id="panHint"></small></div>
+   <button id="clearPin" hidden>Clear</button>
+  </div>
+  <div id="landmarks" aria-label="Set a waypoint">
+   <button data-site="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4h4v4h10V4h4v16h-6v-6a3 3 0 0 0-6 0v6z"/></svg>West gate</button>
+   <button data-site="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Ambush</button>
+   <button data-site="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19L11 4l5 9 2-3 5 9zM7 11l3 2 3-3 2 1"/></svg>Ridge</button>
+  </div>
+  <div id="mapTools">
+   <button id="fitMap">Full map</button>
+   <button id="locate" title="Centre on player" aria-label="Centre on player"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/><circle cx="12" cy="12" r="1.6"/></svg></button>
+   <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+  </div>
+ </footer>
 </dialog>
 <dialog id="panel" aria-labelledby="title" aria-describedby="sub">
   <div class="menu">
@@ -59,7 +80,7 @@
     </section>
     <section class="help">
       <h2>Field guide</h2>
-      <p class="west">Intercept six patrols and reach the west gate. Guards who get inside escape. Clear a pickup’s crew to steal it. Keep the engine intact. Tap to plant a thumper, or hold and aim at the sand, then release. Stay close until the worm arrives.</p>
+      <p class="west">Intercept six patrols and reach the west gate. Guards who get inside escape. Clear a pickup’s crew to steal it. Keep the engine intact. Tap to plant a thumper, or hold and aim at the sand, then release. Stay close until the worm arrives. Open the map to mark a route or show patrols.</p>
       <p class="classic">Clear all 20 guards along the road. When a warning appears, leave the scope and move sideways to dodge.</p>
       <dl class="desktop">
         <dt class="west">Map / plant thumper</dt><dd class="west">M / T</dd>
@@ -88,7 +109,7 @@
     </section>
   </div>
 </dialog>
-<script type="module">import('./ridge.js?v=18.1').catch(e=>{console.error(e);document.getElementById('status').textContent='The valley could not load. Refresh to try again.'})</script><!--
+<script type="module">import('./ridge.js?v=19.0').catch(e=>{console.error(e);document.getElementById('status').textContent='The valley could not load. Refresh to try again.'})</script><!--
 The MIT License
 
 Copyright © 2010-2025 three.js authors

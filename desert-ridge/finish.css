@@ -144,13 +144,13 @@ dd {text-align:right;margin:0}
 /* West road instruments. Canvas defaults above apply to the viewport only. */
 body:not(.crossing) .west,.crossing .classic,#hud #carve {display:none}
 #navKit {top:var(--top);left:var(--side);display:flex;gap:10px;align-items:flex-start}
-#hud #mapKey {position:relative;width:106px;height:106px;padding:0;background:#2d231a44;border:1px solid #f8dbac99;overflow:visible}
+#hud #mapKey {position:relative;width:136px;height:136px;padding:0;background:#2d231a44;border:1px solid #f8dbac99;overflow:visible}
 #radar,#basin {position:static;inset:auto;outline:none}
 #radar {pointer-events:none}
 #mapKey span,#course,#speed,#actions button,#chart {font:bold 11px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 #mapKey span {position:absolute;bottom:-8px;background:#251e17e0;padding:3px 8px;border-radius:3px;white-space:nowrap}
 #course,#speed {display:flex;gap:7px;align-items:center;background:#191711ab;border-radius:4px;padding:4px 10px;color:#fff7e6}
-#course {position:absolute;top:119px;left:0;white-space:nowrap}
+#course {position:absolute;top:149px;left:0;white-space:nowrap}
 #bearing {font:bold 18px/1 monospace;color:var(--gold)}
 #actions {bottom:var(--side);left:var(--side);display:flex;gap:7px}
 #hud #actions button,#chart button {width:auto;padding:0 14px;height:42px;display:flex;gap:8px;align-items:center;border-radius:4px;background:#221910bd;border:1px solid #ffedcf87}
@@ -158,23 +158,11 @@ body:not(.crossing) .west,.crossing .classic,#hud #carve {display:none}
 #hud #actions #use {background:var(--gold);color:#251708;border:0}
 #speed {bottom:var(--side);right:var(--side);padding:12px;color:var(--gold);font-size:14px}
 #speed:empty,.mounted :is(#ammo,#pip,#lure,#fire,#scope,#zoom,#joy span),.scoped #navKit {display:none!important}
-#chart {border:1px solid #eac5935c;border-radius:7px;color:var(--warm);padding:16px;width:min(980px,96vw);max-width:none;max-height:96dvh;background:#1d1916f7}
-#chart::backdrop {background:#19130fbe;backdrop-filter:blur(6px)}
-#chart header,#chart footer,.legend {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#chart header {margin-bottom:14px}
-#chart h2 {margin:0 10px 0 0}
-#fold {margin-left:auto}
-#basin {display:block;height:auto;aspect-ratio:1360/410;cursor:crosshair;border-radius:4px;touch-action:none}
-.legend {margin:13px 0;color:#fff;justify-content:center;gap:5px 20px}
-.legend b:nth-child(2) {color:#ff8864}
-.legend b:nth-child(3) {color:#89e5d9}
-.legend b:nth-child(4),#destination {color:var(--gold)}
-#chart footer {justify-content:center}
 #panel #switchMode {color:var(--gold)}
 @media(max-width:760px),(any-pointer:coarse){
- #hud #mapKey {width:70px;height:70px}
+ #hud #mapKey {width:88px;height:88px}
  #navKit {left:max(9px,env(safe-area-inset-left))}
- #course {top:84px;font-size:9px;gap:4px;padding:4px 6px}
+ #course {top:101px;font-size:9px;gap:4px;padding:4px 6px}
  #mapKey span {font-size:9px}
  .crossing #hud #ammo {left:auto;right:calc(var(--side) + 102px);top:var(--top)}
  .crossing #tips {top:calc(var(--top) + 51px);left:auto;right:var(--side);max-width:calc(100vw - 122px);transform:none;font-size:10px}
@@ -186,32 +174,18 @@ body:not(.crossing) .west,.crossing .classic,#hud #carve {display:none}
  .crossing #feedback {max-width:70vw;white-space:normal;top:31%}
  .crossing #threat {max-width:85vw;top:max(19%,85px)}
  .crossing #counter {letter-spacing:.045em}
- #chart {padding:10px;font-size:10px}
- #chart header,#chart footer,.legend {gap:6px}
- #chart button {padding:0 7px}
- #chart footer span {width:100%;text-align:center}
 }
 @media(max-height:460px) and (any-pointer:coarse){
- #hud #mapKey {width:60px;height:60px}
- #course {top:74px}
+ #hud #mapKey {width:76px;height:76px}
+ #course {top:89px}
  #actions {left:calc(var(--pad) + 30px);bottom:var(--base)}
  .crossing #feedback {top:34%}
- #chart {padding:7px}
- #chart footer span {display:none}
- #chart header,.legend {margin:4px 0}
- #basin {max-height:52dvh}
 }
 @media(max-width:550px){
- #basin {height:37dvh}
- #chart h2 {font-size:11px}
- #chart {letter-spacing:.015em}
- #chart footer {display:grid;grid-template-columns:1fr 1fr}
- #chart footer span {grid-column:1/-1}
- #chart button {justify-content:center}
  .crossing #feedback {max-width:92vw}
 }
 body:not(.crossing) .west,.crossing .classic {display:none!important}
-@media(max-width:550px){#basin{height:auto;aspect-ratio:1.87}}
+
 @media(max-height:460px) and (any-pointer:coarse){
  #actions {left:calc(max(5vw,env(safe-area-inset-left)) + var(--pad) + 15px)}
 }
@@ -245,4 +219,108 @@ body:not(.crossing) .west,.crossing .classic {display:none!important}
   #hud #actions #lure.waiting {min-width:110px}
   #landing svg {scale:.74;transform-origin:50% 78%}
   #dropHint {bottom:36px;font-size:10px}
+}
+
+/* West Road survey. Keep all controls off the interactive surface. */
+body:has(#chart[open]) :is(#hud,#hurt){visibility:hidden}
+#hud #mapKey {background:#202423;border:2px solid #fff3d8ce}
+#radar {border-radius:50%}
+#course.routed {background:#201b29e6}
+#course.routed #bearing {color:#d5aaff}
+#chart {
+ --pin:#d6a9ff;--edge:#ffebce29;--control:42px;
+ padding:0;width:min(1180px,96vw);height:min(78dvh,calc(52vw + 140px),760px);
+ max-width:none;max-height:98dvh;color:var(--warm);background:#191b1a;
+ border:1px solid #eac59361;border-radius:8px;box-shadow:0 14px 70px #100c0b82;
+ overscroll-behavior:contain
+}
+#chart[open]{display:flex;flex-direction:column}
+#chart::backdrop {background:#14110ece;backdrop-filter:blur(6px)}
+#chart :where(header,footer,footer>div,h2,button) {display:flex;align-items:center;gap:8px}
+#chart header,#chart footer {padding:11px 16px;flex:none}
+#chart h2 {font:900 italic 21px/1 Arial,sans-serif;color:#fff8ea;letter-spacing:-.045em;margin:0 auto 0 0}
+#chart svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+#chart h2 svg {width:23px;height:23px;color:var(--gold)}
+#chart button {
+ padding:0 12px;justify-content:center;min-width:var(--control);height:var(--control);gap:7px;
+ text-transform:uppercase;background:#ffffff08;border-color:var(--edge);border-radius:5px;white-space:nowrap
+}
+#chart button:hover:not(:disabled) {background-color:#fff2}
+#chart button:disabled {opacity:.38;cursor:default}
+#chart button:focus-visible {outline:1px solid var(--gold);outline-offset:1px}
+#chart #fold {margin-left:7px;background:#fff3db;color:#1b1918}
+#chart #fold:hover {background:var(--gold)}
+#chart #patrols {border-color:transparent;background:transparent}
+#patrols i {display:block;padding:3px;background:#ffffff30;border-radius:12px;width:29px;height:17px}
+#patrols i:before {content:'';display:block;width:11px;height:11px;background:#ffffffe6;border-radius:50%}
+#patrols[aria-checked=true] i {background:#cd523c}
+#patrols[aria-checked=true] i:before {margin-left:auto}
+#paper {position:relative;flex:1;min-height:115px;background:#222526;border-block:1px solid var(--edge);overflow:hidden}
+#basin {display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#basin.dragging {cursor:grabbing}
+#chart footer {justify-content:space-between;gap:10px}
+#plan {min-width:236px}
+#plan svg {width:23px;height:23px;color:var(--pin)}
+#plan strong {font-size:12px;letter-spacing:.015em}
+#plan small {display:block;font:normal 12px Arial,sans-serif;color:#cdcac1;margin-top:2px;letter-spacing:0;text-transform:none}
+#chart #clearPin {color:var(--pin)}
+#chart :is(#landmarks,#mapTools) {gap:5px}
+#landmarks svg {color:var(--gold)}
+#chart button[aria-pressed=true] {background:#b672ff24;border-color:#d6a9ff9c;color:var(--pin)}
+#chart button[aria-pressed=true] svg {color:inherit}
+#chart :is(#plus,#minus) {font:normal 23px/1 Arial,sans-serif;padding:0}
+#chart #fitMap {width:85px}
+@media(max-width:940px){
+ #chart {width:98vw;height:min(91dvh,calc(80vw + 170px))}
+ #chart header,#chart footer {padding:7px 10px}
+ #chart button {padding:0 8px;font-size:10px;gap:5px}
+ #plan {min-width:0}
+ #landmarks svg {display:none}
+}
+@media(max-width:740px){
+ #chart {height:min(94dvh,calc(123vw + 218px))}
+ #chart footer {display:grid;grid-template-columns:1fr 1fr}
+ #chart #landmarks {grid-column:1/-1;grid-row:2}
+ #landmarks button {flex:1}
+ #landmarks svg {display:block}
+ #mapTools {justify-content:end}
+ #plan strong {font-size:11px}
+}
+@media(max-width:540px){
+ #chart {width:97vw}
+ #chart h2 {font-size:17px;gap:5px}
+ #fold span {display:none}
+ #chart #fold {margin:0}
+ #chart footer {grid-template-columns:1fr;gap:5px}
+ #chart #plan {padding-inline:3px;min-height:44px}
+ #plan #clearPin {margin-left:auto}
+ #mapTools #fitMap {flex:1}
+ #mapTools button {min-width:19%}
+ #chart #landmarks button {padding:0 4px}
+ #chart #patrols {padding:0 3px}
+}
+@media(max-height:460px){
+ #chart {width:98vw;height:98dvh;--control:39px}
+ #chart header,#chart footer {padding:4px 8px}
+ #chart h2 {font-size:16px}
+ #chart footer {display:flex}
+ #plan small {font-size:11px}
+ #chart #fitMap {width:auto}
+}
+@media(max-height:460px) and (max-width:540px){
+ #plan svg,#plan small {display:none}
+ #chart footer {flex-wrap:wrap}
+ #chart #plan {min-height:0}
+ #mapTools {flex:auto}
+}
+
+@media(max-height:460px) and (max-width:740px){
+ #chart #landmarks {display:none}
+}
+@media(max-width:740px) and (min-height:461px){
+ #chart:has(#minus:disabled) {height:min(94dvh,calc(45vw + 229px))}
+}
+@media(max-width:360px){
+ #landmarks svg {display:none}
+ #chart #plan {gap:6px}
 }
