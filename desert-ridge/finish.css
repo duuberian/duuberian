@@ -12,7 +12,8 @@
 .mobile,.touch {display:none}
 body {margin:0;overflow:hidden;background:#201c18;color:var(--warm);font:600 12px Arial,sans-serif;user-select:none}
 canvas,#hud,#hurt,#glass,#boot {position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-canvas {cursor:crosshair;pointer-events:auto;touch-action:none;outline:none}
+body>canvas:first-of-type {cursor:none}
+canvas {pointer-events:auto;touch-action:none;outline:none}
 button,a {color:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:background-color .16s,color .16s,opacity .2s,scale .16s var(--ease)}
 button {display:grid;place-items:center;font:inherit;background:#19150f66;border:1px solid #fff7}
 :is(button,a):focus-visible {outline:2px solid white;outline-offset:3px}
@@ -41,7 +42,8 @@ h1 em {font-style:normal;color:var(--gold)}
 .cinema :is(#hud,#hurt),body:has(>#panel[open]) :is(#hud,#hurt) {visibility:hidden}
 #pip,#reticle,#hit {top:50%;left:50%;transform:translate(-50%,-50%)}
 #pip {width:5px;height:5px;border-radius:50%;background:#fff6d9;box-shadow:0 0 0 1px #20180cb8,0 0 5px #0009;transition:opacity .14s}
-:is(.running,.scoped) #pip {opacity:0}
+.scoped #pip {opacity:0}
+#glass::before {content:"";position:absolute;inset:0;opacity:var(--iris,0);background:radial-gradient(circle closest-side,transparent 34%,#100f0c22 39%,#1b1916bb 46%,#090909ed 56%,#11100f 78%)}
 #hit {opacity:0;color:white;filter:drop-shadow(0 1px 1px #1e0e05)}
 #reticle {width:100%;height:100%;opacity:0;transition:opacity .12s}
 .scoped #reticle,.scoped #glass::after {opacity:1}
@@ -339,7 +341,7 @@ body:has(#chart[open]) :is(#hud,#hurt){visibility:hidden}
 }
 
 /* Let the cast and climb play through without a premature exit prompt. */
-.boarding #hud :is(#carve,#joy,#use,#speed,#pip),.crossing:has(#lure.waiting) #pip {display:none!important}
+.boarding #hud :is(#carve,#joy,#use,#speed,#pip) {display:none!important}
 
 @media(max-width:480px) {
  .crossing:not(.scoped) #threat {left:auto;right:var(--side);transform:none;max-width:calc(100vw - 135px);font-size:9px;letter-spacing:.05em}
