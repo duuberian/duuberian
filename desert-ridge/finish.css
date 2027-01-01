@@ -50,14 +50,12 @@ h1 em {font-style:normal;color:var(--gold)}
 #reticle g {opacity:.62;stroke-width:.86}
 #reticle rect {opacity:.58}
 #reticle circle {r:1.55px;stroke-width:.4}
-#tips,#vitals,#feedback,#guide,#threat {left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
-#tips,#feedback,#guide,#threat {background:var(--ink);padding:8px 13px;border-radius:4px;letter-spacing:.03em}
+#tips,#vitals,#feedback,#threat {left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
+#tips,#feedback,#threat {background:var(--ink);padding:8px 13px;border-radius:4px;letter-spacing:.03em}
 #tips {top:calc(var(--top) + 5px);font-weight:500;max-width:calc(100vw - 240px);white-space:normal;line-height:1.4;transition:opacity .25s,translate .25s var(--ease)}
 .field #tips {opacity:0;translate:0 -6px}
 kbd,dd {font:700 1em var(--mono);color:var(--gold)}
 #air {pointer-events:none}
-#shooter {width:24px;height:22px;top:-11px;left:-12px;color:#ffb03d;filter:drop-shadow(0 1px 2px #210b03);stroke:#391407;stroke-width:1.3;stroke-linejoin:round}
-#shooter.firing {color:#ff4b25}
 #vitals {bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 12px;background:#18150fd1;border-radius:4px}
 #counter {font:700 11px var(--mono);color:#fff5e2;letter-spacing:.08em;border-left:1px solid #fff5;padding-left:12px}
 #hp {display:flex;align-items:center;gap:7px;color:#ffcd83;font:700 14px/1 var(--mono)}
@@ -65,8 +63,7 @@ kbd,dd {font:700 1em var(--mono);color:var(--gold)}
 #hpValue {min-width:3ch;color:#fff5e2;text-align:right}
 #track {height:6px;width:clamp(70px,8vw,132px);background:#fff3;mask:repeating-linear-gradient(to right,#000 0 calc(20% - 2px),transparent calc(20% - 2px) 20%)}
 #life {height:100%;background:currentColor;transition:width .18s var(--ease)}
-#feedback,#guide {bottom:max(7vh,51px);font:700 11px/1.4 var(--mono);letter-spacing:.09em}
-#guide {color:var(--gold)}
+#feedback {bottom:max(7vh,51px);font:700 11px/1.4 var(--mono);letter-spacing:.09em}
 #threat {top:max(16%,66px);font:700 12px var(--mono);letter-spacing:.1em;background:#331a10da}
 #threat::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:#ff9964;transform-origin:left;transform:scaleX(var(--lock))}
 #hud button {border-radius:50%;width:44px;height:44px;box-shadow:0 2px 7px #130d0745}
@@ -87,7 +84,7 @@ kbd,dd {font:700 1em var(--mono);color:var(--gold)}
   #hp {font-size:12px;gap:4px}
   #track {width:54px}
   #tips {font-size:10px;padding:7px 9px}
-  #feedback,#guide {top:max(26%,102px);bottom:auto;font-size:10px;letter-spacing:.04em}
+  #feedback {top:max(26%,102px);bottom:auto;font-size:10px;letter-spacing:.04em}
   #threat {font-size:10px;padding:6px 9px}
   #joy {pointer-events:auto;touch-action:none;bottom:var(--base);left:max(5vw,env(safe-area-inset-left));place-items:center;width:var(--pad);height:var(--pad);border:1.5px solid #fff9;border-radius:50%;background:radial-gradient(circle,#241f1938 0 39%,#fffbdd39 40% 41%,#201c1745 42% 70%);box-shadow:inset 0 0 18px #24181047,0 2px 6px #160e0a40}
   #joy::before,#joy::after {content:"";position:absolute;top:7%;width:9%;height:9%;border:solid #fff9;border-width:2px 2px 0 0;transform:rotate(-45deg)}
@@ -144,7 +141,7 @@ dd {text-align:right;margin:0}
 @media(prefers-reduced-motion:no-preference){
   @keyframes enter {from {opacity:0;translate:0 10px}}
   @keyframes fade {from {opacity:0}}
-  #panel[open] .menu,#feedback,#guide {animation:enter .2s var(--ease)}
+  #panel[open] .menu,#feedback {animation:enter .2s var(--ease)}
   #panel[open]::backdrop {animation:fade .18s}
   #boot[hidden] {display:grid!important;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 }
@@ -162,7 +159,6 @@ body:not(.crossing) .west,.crossing .classic,#hud #carve {display:none}
 #mapKey span {position:absolute;bottom:-8px;background:#251e17e0;padding:3px 8px;border-radius:3px;white-space:nowrap}
 #course,#speed {display:flex;gap:7px;align-items:center;background:#191711ab;border-radius:4px;padding:4px 10px;color:#fff7e6}
 #course {position:absolute;top:149px;left:0;white-space:nowrap}
-#bearing {font:bold 18px/1 monospace;color:var(--gold)}
 #actions {bottom:var(--side);left:var(--side);display:flex;gap:7px}
 #hud #actions button,#chart button {width:auto;padding:0 14px;height:42px;display:flex;gap:8px;align-items:center;border-radius:4px;background:#221910bd;border:1px solid #ffedcf87}
 #hud #actions button:hover,#chart button:hover {background:#35281d}
@@ -234,12 +230,18 @@ body:not(.crossing) .west,.crossing .classic {display:none!important}
 
 /* West Road survey. Keep all controls off the interactive surface. */
 body:has(#chart[open]) :is(#hud,#hurt){visibility:hidden}
-#hud #mapKey {background:#202423;border:2px solid #fff3d8ce}
-#radar {border-radius:50%}
-#course.routed {background:#201b29e6}
-#course.routed #bearing {color:#d5aaff}
+#hud #mapKey {background:transparent;border:none;box-shadow:none;filter:drop-shadow(0 2px 5px #36231855)}
+#radar {border-radius:50%;opacity:.94;mask-image:radial-gradient(circle closest-side,#000 77%,#000d 93%,transparent 100%)}
+#mapKey::after {content:"";position:absolute;inset:3%;border-radius:50%;box-shadow:inset 0 0 0 1px #fff0d395,inset 0 0 12px #38251380;pointer-events:none}
+#hud #mapKey span {opacity:0;bottom:3px;transition:opacity .16s}
+#hud #mapKey:is(:hover,:focus-visible) span {opacity:1}
+#course {top:100%;left:50%;transform:translate(-50%,-2px);background:linear-gradient(90deg,transparent,#31241880 25% 75%,transparent);padding:3px 14px;color:#fff5df;text-shadow:0 1px 3px #1c1108;letter-spacing:.12em}
+#course.routed {color:#fff1cd}
+@media(max-width:760px),(any-pointer:coarse){
+ #course {letter-spacing:.03em;padding:2px 4px;left:0;transform:none;max-width:124px;white-space:normal}
+}
 #chart {
- --pin:#d6a9ff;--edge:#ffebce29;--control:42px;
+ --pin:#ffe2a7;--edge:#ffebce29;--control:42px;
  padding:0;width:min(1580px,97vw);height:min(94dvh,calc(57vw + 164px),1000px);
  max-width:none;max-height:98dvh;color:var(--warm);background:#191b1a;
  border:1px solid #eac59361;border-radius:8px;box-shadow:0 14px 70px #100c0b82;
@@ -277,7 +279,7 @@ body:has(#chart[open]) :is(#hud,#hurt){visibility:hidden}
 #chart #clearPin {color:var(--pin)}
 #chart :is(#landmarks,#mapTools) {gap:5px}
 #landmarks svg {color:var(--gold)}
-#chart button[aria-pressed=true] {background:#b672ff24;border-color:#d6a9ff9c;color:var(--pin)}
+#chart button[aria-pressed=true] {background:#cba67924;border-color:#eed2a09c;color:var(--pin)}
 #chart button[aria-pressed=true] svg {color:inherit}
 #chart :is(#plus,#minus) {font:normal 23px/1 Arial,sans-serif;padding:0}
 #chart #fitMap {width:85px}
