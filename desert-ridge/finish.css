@@ -238,7 +238,7 @@ body:has(#chart[open]) :is(#hud,#hurt){visibility:hidden}
 #course.routed #bearing {color:#d5aaff}
 #chart {
  --pin:#d6a9ff;--edge:#ffebce29;--control:42px;
- padding:0;width:min(1180px,96vw);height:min(78dvh,calc(52vw + 140px),760px);
+ padding:0;width:min(1580px,97vw);height:min(94dvh,calc(57vw + 164px),1000px);
  max-width:none;max-height:98dvh;color:var(--warm);background:#191b1a;
  border:1px solid #eac59361;border-radius:8px;box-shadow:0 14px 70px #100c0b82;
  overscroll-behavior:contain
@@ -327,7 +327,7 @@ body:has(#chart[open]) :is(#hud,#hurt){visibility:hidden}
  #chart #landmarks {display:none}
 }
 @media(max-width:740px) and (min-height:461px){
- #chart:has(#minus:disabled) {height:min(94dvh,calc(45vw + 229px))}
+ #chart:has(#minus:disabled) {height:min(94dvh,calc(61vw + 229px))}
 }
 @media(max-width:360px){
  #landmarks svg {display:none}
